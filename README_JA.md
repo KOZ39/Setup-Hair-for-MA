@@ -46,3 +46,4 @@
   - すでにコライダーが設定されているPhysBoneはスキップします。
   - アバターの既存のコライダーのみを使用し、作成はしないため、胴体・上腕のコライダーがないアバターには追加されません。
   - 上部メニューの Tools > Setup Hair for MA > Auto-Add PhysBone Colliders (Experimental) で有効・無効を切り替えられます。
+  - プロジェクトにCollider Fitterがある場合は、Collider Fitterがコライダーを接続するため無効になります。

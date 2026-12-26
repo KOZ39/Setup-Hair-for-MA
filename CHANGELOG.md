@@ -1,5 +1,11 @@
 # 변경 내역
 
+## Unreleased
+
+### Changed
+
+- 프로젝트에 Collider Fitter가 있을 시 PhysBone 콜라이더 자동 추가 비활성화
+
 ## v0.5.0 (2026-11-08)
 
 ### Changed

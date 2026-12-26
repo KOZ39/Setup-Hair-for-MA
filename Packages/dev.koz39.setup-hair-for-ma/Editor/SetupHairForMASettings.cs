@@ -1,4 +1,5 @@
 using UnityEditor;
+using UnityEditor.Compilation;
 
 namespace KOZ39.SetupHairForMA
 {
@@ -14,16 +15,22 @@ namespace KOZ39.SetupHairForMA
 
         internal static bool AutoAddColliders
         {
-            get => EditorPrefs.GetBool(AutoAddCollidersKey, true);
+            get => !HasColliderFitter && EditorPrefs.GetBool(AutoAddCollidersKey, true);
             private set => EditorPrefs.SetBool(AutoAddCollidersKey, value);
         }
+
+        // Collider Fitter leaves colliders that are already on the hair as they are.
+        private static bool HasColliderFitter =>
+            CompilationPipeline.GetAssemblyDefinitionFilePathFromAssemblyName(
+                "dev.koz39.collider-fitter"
+            ) != null;
 
         [MenuItem(AutoAddCollidersMenuPath, true)]
         private static bool ValidateToggleAutoAddColliders()
         {
             Menu.SetChecked(AutoAddCollidersMenuPath, AutoAddColliders);
 
-            return true;
+            return !HasColliderFitter;
         }
 
         [MenuItem(AutoAddCollidersMenuPath)]
