@@ -20,7 +20,7 @@ namespace KOZ39.SetupHairForMA
         }
 
         // Collider Fitter leaves colliders that are already on the hair as they are.
-        private static bool HasColliderFitter =>
+        internal static bool HasColliderFitter =>
             CompilationPipeline.GetAssemblyDefinitionFilePathFromAssemblyName(
                 "dev.koz39.collider-fitter"
             ) != null;

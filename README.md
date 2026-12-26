@@ -46,4 +46,4 @@ Click "Add to VCC" on the [VPM listing](https://koz39.github.io/vpm-listing/) to
   - PhysBones that already have colliders are skipped.
   - Only the avatar's existing colliders are used and none are created, so nothing is added for avatars without torso or upper-arm colliders.
   - You can enable or disable it with Tools > Setup Hair for MA > Auto-Add PhysBone Colliders (Experimental) in the top menu.
-  - It is turned off when Collider Fitter is in the project, because Collider Fitter connects the colliders.
+  - It is turned off in projects that have Collider Fitter.

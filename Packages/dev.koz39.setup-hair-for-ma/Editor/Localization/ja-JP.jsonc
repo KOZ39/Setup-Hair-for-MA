@@ -6,7 +6,8 @@
     "ListSeparator": "、"
   },
   "messages": {
-    "CollidersAdded": "「{0}」：{1}個のPhysBoneにコライダーを{2}個追加しました。" // {0}：髪型の名前、{1}：PhysBoneの数、{2}：コライダーの数
+    "CollidersAdded": "「{0}」：{1}個のPhysBoneにコライダーを{2}個追加しました。", // {0}：髪型の名前、{1}：PhysBoneの数、{2}：コライダーの数
+    "CollidersRemoved": "「{0}」：{1}個のPhysBoneから自動追加したコライダーを削除しました。" // {0}：髪型の名前、{1}：PhysBoneの数
   },
   "warnings": {
     "NotFollowingHead": "「{0}」の次のオブジェクトは頭に追従しません：\n{1}" // {0}：髪型の名前、{1}：オブジェクト名の一覧

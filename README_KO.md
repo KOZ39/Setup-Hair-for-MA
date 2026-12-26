@@ -46,4 +46,4 @@
   - 콜라이더가 이미 지정된 PhysBone은 건너뜁니다.
   - 아바타의 기존 콜라이더만 사용하고 생성하지는 않으므로, 몸통·위팔 콜라이더가 없는 아바타에는 추가되지 않습니다.
   - 상단 메뉴의 Tools > Setup Hair for MA > Auto-Add PhysBone Colliders (Experimental)에서 활성화·비활성화할 수 있습니다.
-  - 프로젝트에 Collider Fitter가 있으면 Collider Fitter가 콜라이더를 연결하므로 비활성화됩니다.
+  - Collider Fitter가 있는 프로젝트에서는 비활성화됩니다.

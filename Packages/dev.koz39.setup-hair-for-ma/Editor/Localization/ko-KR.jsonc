@@ -6,7 +6,8 @@
     "ListSeparator": ", "
   },
   "messages": {
-    "CollidersAdded": "'{0}': PhysBone {1}개에 콜라이더 {2}개를 추가했습니다." // {0}: 헤어 이름, {1}: PhysBone 수, {2}: 콜라이더 수
+    "CollidersAdded": "'{0}': PhysBone {1}개에 콜라이더 {2}개를 추가했습니다.", // {0}: 헤어 이름, {1}: PhysBone 수, {2}: 콜라이더 수
+    "CollidersRemoved": "'{0}': PhysBone {1}개에서 자동으로 추가한 콜라이더를 제거했습니다." // {0}: 헤어 이름, {1}: PhysBone 수
   },
   "warnings": {
     "NotFollowingHead": "'{0}'의 다음 오브젝트는 머리를 따라가지 않습니다:\n{1}" // {0}: 헤어 이름, {1}: 오브젝트 이름 목록

@@ -6,7 +6,8 @@
     "ListSeparator": ", "
   },
   "messages": {
-    "CollidersAdded": "'{0}': added {2} collider(s) to {1} PhysBone(s)." // {0}: hair name, {1}: PhysBone count, {2}: collider count
+    "CollidersAdded": "'{0}': added {2} collider(s) to {1} PhysBone(s).", // {0}: hair name, {1}: PhysBone count, {2}: collider count
+    "CollidersRemoved": "'{0}': removed the auto-added colliders from {1} PhysBone(s)." // {0}: hair name, {1}: PhysBone count
   },
   "warnings": {
     "NotFollowingHead": "These objects in '{0}' will not follow the head:\n{1}" // {0}: hair name, {1}: object names

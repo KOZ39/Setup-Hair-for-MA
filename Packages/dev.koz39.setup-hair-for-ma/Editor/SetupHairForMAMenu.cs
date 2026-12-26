@@ -196,7 +196,7 @@ namespace KOZ39.SetupHairForMA
                     }
                 }
 
-                AddColliders(hair, avatar);
+                UpdateColliders(hair, avatar);
 
                 return null;
             }
@@ -232,7 +232,7 @@ namespace KOZ39.SetupHairForMA
                 AttachTo(collider, part, matchScale && part == HumanBodyBones.Head);
             }
 
-            AddColliders(hair, avatar);
+            UpdateColliders(hair, avatar);
 
             var unattachedNames = bones.Except(attached).Select(bone => bone.name).ToArray();
 
@@ -347,8 +347,14 @@ namespace KOZ39.SetupHairForMA
             PrefabUtility.RecordPrefabInstancePropertyModifications(settings);
         }
 
-        private static void AddColliders(GameObject hair, Animator avatar)
+        private static void UpdateColliders(GameObject hair, Animator avatar)
         {
+            if (SetupHairForMASettings.HasColliderFitter)
+            {
+                RemoveColliders(hair, avatar);
+                return;
+            }
+
             if (!SetupHairForMASettings.AutoAddColliders)
             {
                 return;
@@ -361,9 +367,21 @@ namespace KOZ39.SetupHairForMA
                 return;
             }
 
-            var message = Text("messages.CollidersAdded", hair.name, physBones, colliders);
-            Debug.Log($"{SetupHairForMAPackageInfo.LogPrefix} {message}", hair);
+            Log(hair, Text("messages.CollidersAdded", hair.name, physBones, colliders));
         }
+
+        private static void RemoveColliders(GameObject hair, Animator avatar)
+        {
+            var physBones = HairColliders.RemoveAssigned(hair, avatar, MenuName);
+
+            if (physBones > 0)
+            {
+                Log(hair, Text("messages.CollidersRemoved", hair.name, physBones));
+            }
+        }
+
+        private static void Log(GameObject hair, string message) =>
+            Debug.Log($"{SetupHairForMAPackageInfo.LogPrefix} {message}", hair);
 
         private static Transform[] Children(Transform parent) => parent.Cast<Transform>().ToArray();
 

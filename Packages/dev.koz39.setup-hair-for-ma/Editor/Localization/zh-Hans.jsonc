@@ -6,7 +6,8 @@
     "ListSeparator": "、"
   },
   "messages": {
-    "CollidersAdded": "“{0}”：已向 {1} 个 PhysBone 添加 {2} 个碰撞体。" // {0}：发型名称，{1}：PhysBone 数量，{2}：碰撞体数量
+    "CollidersAdded": "“{0}”：已向 {1} 个 PhysBone 添加 {2} 个碰撞体。", // {0}：发型名称，{1}：PhysBone 数量，{2}：碰撞体数量
+    "CollidersRemoved": "“{0}”：已从 {1} 个 PhysBone 移除自动添加的碰撞体。" // {0}：发型名称，{1}：PhysBone 数量
   },
   "warnings": {
     "NotFollowingHead": "“{0}” 中的以下对象不会跟随头部：\n{1}" // {0}：发型名称，{1}：对象名称列表

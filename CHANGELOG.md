@@ -1,5 +1,11 @@
 # 변경 내역
 
+## Unreleased
+
+### Added
+
+- Collider Fitter가 있는 프로젝트에서 Setup Hair or Outfit 재실행 시 이전에 자동으로 추가한 PhysBone 콜라이더 제거
+
 ## v0.6.0 (2026-12-26)
 
 ### Changed

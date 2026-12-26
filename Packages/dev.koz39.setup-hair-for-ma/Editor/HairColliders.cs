@@ -92,6 +92,38 @@ namespace KOZ39.SetupHairForMA
             return (physBones, colliders);
         }
 
+        internal static int RemoveAssigned(GameObject hair, Animator avatar, string undoName)
+        {
+            var bodyColliders = FindBodyColliders(avatar, hair.transform)
+                .Where(body => !IsFromColliderFitter(body.Collider))
+                .ToArray();
+            var physBones = hair.GetComponentsInChildren<VRCPhysBone>(true)
+                .Where(physBone => physBone.colliders.Count > 0)
+                .Where(physBone =>
+                    IsAssigned(physBone.colliders, FindReachable(physBone, bodyColliders))
+                )
+                .ToArray();
+
+            foreach (var physBone in physBones)
+            {
+                Undo.RecordObject(physBone, undoName);
+                physBone.colliders = new List<VRCPhysBoneColliderBase>();
+                PrefabUtility.RecordPrefabInstancePropertyModifications(physBone);
+            }
+
+            return physBones.Length;
+        }
+
+        // Assign also adds the colliders of Collider Fitter, which come and go with each fit.
+        internal static bool IsAssigned(
+            IEnumerable<VRCPhysBoneColliderBase> colliders,
+            IEnumerable<VRCPhysBoneColliderBase> reachable
+        ) =>
+            colliders
+                .Where(collider => collider != null && !IsFromColliderFitter(collider))
+                .ToHashSet()
+                .SetEquals(reachable);
+
         internal static HumanBodyBones FindBodyPart(
             Animator avatar,
             VRCPhysBoneCollider collider
@@ -136,6 +168,14 @@ namespace KOZ39.SetupHairForMA
                 )
                 .ToArray();
         }
+
+        private static bool IsFromColliderFitter(Component collider) =>
+            collider
+                .GetComponentsInParent<MonoBehaviour>(true)
+                .Any(component =>
+                    component != null
+                    && component.GetType().FullName == "KOZ39.ColliderFitter.ColliderFitter"
+                );
 
         private static bool MovesWithBody(
             VRCPhysBoneCollider collider,
