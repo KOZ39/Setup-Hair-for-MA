@@ -185,8 +185,8 @@ namespace KOZ39.SetupHairForMA
         {
             var target = collider.GetRootTransform();
 
-            // With no Root Transform, or its own object as one, the collider follows whatever
-            // its object sits under.
+            // With no Root Transform, or its own object as one, the collider follows whatever its
+            // object sits under.
             var anchor = target == collider.transform ? target.parent : target;
 
             return humanBones.Contains(target) || humanBones.Contains(anchor) || anchor == armature;
